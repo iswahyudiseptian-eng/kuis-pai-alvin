@@ -300,17 +300,28 @@
 
     if (includeOptions && Array.isArray(question.options)) {
       question.options.forEach(function (opt, idx) {
-        var letterLabel = opt.letter === 'A' ? 'A.' : (opt.letter === 'B' ? 'B.' : 'C.');
-        segments.push({
-          lang: 'id-ID',
-          text: 'Pilihan ' + letterLabel,
-          pauseAfter: 120
-        });
-        segments.push({
-          lang: opt.lang || 'en-US',
-          text: opt.speech || opt.text,
-          pauseAfter: idx === question.options.length - 1 ? 100 : 240
-        });
+        var optLang = opt.lang || 'en-US';
+        var optText = opt.speech || opt.text;
+        var pauseEnd = idx === question.options.length - 1 ? 100 : 220;
+
+        if (/^id/i.test(optLang)) {
+          segments.push({
+            lang: 'id-ID',
+            text: opt.letter + ', ' + optText,
+            pauseAfter: pauseEnd
+          });
+        } else {
+          segments.push({
+            lang: 'id-ID',
+            text: opt.letter + ',',
+            pauseAfter: 80
+          });
+          segments.push({
+            lang: optLang,
+            text: optText,
+            pauseAfter: pauseEnd
+          });
+        }
       });
     }
 
